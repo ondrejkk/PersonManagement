@@ -1,0 +1,173 @@
+﻿<main role="main" class="pb-3">
+
+    <div class="mx-auto">
+        <div class="card shadow-sm">
+
+            <div class="card-header">
+                <h5 class="mb-0">Evidence osob</h5>
+            </div>
+
+            <div class="card-body">
+
+                @Html.AntiForgeryToken()
+                <div class="table-responsive">
+                    <table class="table table-striped table-hover" id="depTable" data-url="@Url.Action("LoadPeople")" style="width:100%;">
+
+                        <thead>
+                            <tr>
+                                <th>
+                                    <div class="dt-header">
+                                        <span class="dt-title">Id</span>
+
+                                        <div class="dt-actions">
+                                            <div class="dt-sort-icons">
+                                                <i class="bi bi-caret-up-fill sort-up"></i>
+                                                <i class="bi bi-caret-down-fill sort-down"></i>
+                                            </div>
+                                            <i class="bi bi-funnel dt-filter-btn"></i>
+                                        </div>
+                                    </div>
+                                </th>
+                                <th>
+                                    <div class="dt-header">
+                                        <span class="dt-title">Jméno</span>
+
+                                        <div class="dt-actions">
+                                            <div class="dt-sort-icons">
+                                                <i class="bi bi-caret-up-fill sort-up"></i>
+                                                <i class="bi bi-caret-down-fill sort-down"></i>
+                                            </div>
+                                            <i class="bi bi-funnel dt-filter-btn"></i>
+                                        </div>
+                                    </div>
+                                </th>
+                                <th>
+                                    <div class="dt-header">
+                                        <span class="dt-title">Příjmení</span>
+
+                                        <div class="dt-actions">
+                                            <div class="dt-sort-icons">
+                                                <i class="bi bi-caret-up-fill sort-up"></i>
+                                                <i class="bi bi-caret-down-fill sort-down"></i>
+                                            </div>
+                                            <i class="bi bi-funnel dt-filter-btn"></i>
+                                        </div>
+                                    </div>
+                                </th>
+                                <th>
+                                    <div class="dt-header">
+                                        <span class="dt-title">Věk</span>
+
+                                        <div class="dt-actions">
+                                            <div class="dt-sort-icons">
+                                                <i class="bi bi-caret-up-fill sort-up"></i>
+                                                <i class="bi bi-caret-down-fill sort-down"></i>
+                                            </div>
+                                            <i class="bi bi-funnel dt-filter-btn"></i>
+                                        </div>
+                                    </div>
+                                </th>
+                                <th>
+                                    <div class="dt-header">
+                                        <span class="dt-title">Pohlaví</span>
+
+                                        <div class="dt-actions">
+                                            <div class="dt-sort-icons">
+                                                <i class="bi bi-caret-up-fill sort-up"></i>
+                                                <i class="bi bi-caret-down-fill sort-down"></i>
+                                            </div>
+                                            <i class="bi bi-funnel dt-filter-btn"></i>
+                                        </div>
+                                    </div>
+                                </th>
+                                <th>
+                                    <div class="dt-header">
+                                        <span class="dt-title">Datum narození</span>
+                                        <div class="dt-actions">
+                                            <div class="dt-sort-icons">
+                                                <i class="bi bi-caret-up-fill sort-up"></i>
+                                                <i class="bi bi-caret-down-fill sort-down"></i>
+                                            </div>
+                                            <i class="bi bi-funnel dt-filter-btn"></i>
+                                        </div>
+                                    </div>
+                                </th>
+                                <th>
+                                    <div class="dt-header">
+                                        <span class="dt-title">Adresa</span>
+                                        <div class="dt-actions">
+                                            <div class="dt-sort-icons">
+                                                <i class="bi bi-caret-up-fill sort-up"></i>
+                                                <i class="bi bi-caret-down-fill sort-down"></i>
+                                            </div>
+                                            <i class="bi bi-funnel dt-filter-btn"></i>
+                                        </div>
+                                    </div>
+                                </th>
+                                <th>
+                                    <div class="dt-header">
+                                        <span class="dt-title">Číslo OP</span>
+                                        <div class="dt-actions">
+                                            <div class="dt-sort-icons">
+                                                <i class="bi bi-caret-up-fill sort-up"></i>
+                                                <i class="bi bi-caret-down-fill sort-down"></i>
+                                            </div>
+                                            <i class="bi bi-funnel dt-filter-btn"></i>
+                                        </div>
+                                    </div>
+                                </th>
+                                <th></th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                    </table>
+
+                    @* <div id="columnFilterDropdown" class="dt-filter-dropdown">
+                        <input type="text" id="columnFilterInput" class="form-control form-control-sm" placeholder="Filtrovat..." />
+                    </div>
+                                        <input type="text" id="textFilter" class="form-control form-control-sm" placeholder="Filtrovat..." />
+                    <input type="date" id="dateFilter" class="form-control form-control-sm" style="display:none;" />
+                    *@
+                </div>
+
+
+                <div id="columnFilterDropdown" class="dt-filter-dropdown">
+
+                    <input type="text"
+                           id="textFilter"
+                           class="form-control form-control-sm"
+                           placeholder="Filtrovat..." />
+
+                    <input type="number"
+                           id="numberFilter"
+                           class="form-control form-control-sm"
+                           min="0"
+                           style="display:none;" />
+
+                    <input type="date"
+                           id="dateFilter"
+                           class="form-control form-control-sm"
+                           style="display:none;" />
+
+                    <div id="genderFilterOptions" style="display:none;">
+                        <div class="dt-option" data-value="Muž">Muž <span class="dt-check"></span></div>
+                        <div class="dt-option" data-value="Žena">Žena <span class="dt-check"></span></div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</main>
+
+
+<div class="modal fade" id="editModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content" id="editModalContent">
+            <!-- sem se načte partial -->
+        </div>
+    </div>
+</div>
+

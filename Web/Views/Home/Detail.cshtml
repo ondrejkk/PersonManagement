@@ -1,0 +1,322 @@
+﻿@using System.Globalization
+@using System.Text.Json;
+@using Model.Enums
+@using Model.Helpers
+@model PersonModel
+@{
+    var months = new Dictionary<int, string> {
+        {1, "Leden"}, {2, "Únor"}, {3, "Březen"}, {4, "Duben"},
+        {5, "Květen"}, {6, "Červen"}, {7, "Červenec"}, {8, "Srpen"},
+        {9, "Září"}, {10, "Říjen"}, {11, "Listopad"}, {12, "Prosinec"}
+    };
+    int currentYear = DateTime.Now.Year;
+
+    var dayError = ViewData.ModelState["Den"]?.Errors.Any() == true ? "input-validation-error" : "";
+    var monthError = ViewData.ModelState["Mesic"]?.Errors.Any() == true ? "input-validation-error" : "";
+    var yearError = ViewData.ModelState["Rok"]?.Errors.Any() == true ? "input-validation-error" : "";
+}
+
+
+
+<form asp-antiforgery="true" method="post" enctype="multipart/form-data" id="personForm">
+    <div>
+        @Html.Hidden("Id", Model?.Id == null ? 0 : Model.Id)
+    </div>
+
+
+    <div class=" mt-4">
+
+        <div class="row">
+            <div class="col-md-6">
+
+                <div class="card shadow-sm">
+
+                    <div class="card-header">
+                        Podrobnosti
+                    </div>
+
+                    <div class="card-body">
+
+                        <div class="detail-row">
+                            <div class="label">Jméno</div>
+                            <div class="value">@Model.Jmeno</div>
+                        </div>
+
+                        <div class="detail-row">
+                            <div class="label">Příjmení</div>
+                            <div class="value">@Model.Prijmeni</div>
+                        </div>
+
+                        <div class="detail-row">
+                            <div class="label">Datum narození</div>
+                            <div class="value">
+                                @Model.DatumNarozeni?.ToString("dd.MM.yyyy")
+                            </div>
+                        </div>
+
+                        <div class="detail-row">
+                            <div class="label">Adresa</div>
+                            <div class="value">@Model.Adresa.Adresa</div>
+                        </div>
+
+                        <div class="detail-row">
+                            <div class="label">Číslo OP</div>
+                            <div class="value">@Model.CisloOP</div>
+                        </div>
+
+                        <div class="detail-row">
+                            <div class="label">Věk</div>
+                            <div class="value">@Model.Vek</div>
+                        </div>
+
+                        <div class="detail-row">
+                            <div class="label">Pohlaví</div>
+                            <div class="value">@Model.Pohlavi.GetDisplayName()</div>
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+
+
+            </div>
+            <!-- MAPA -->
+            <div class="col-md-6">
+                <div id="map" style="height: 400px;"></div>
+            </div>
+        </div>
+    </div>
+</form>
+
+
+
+
+@section Scripts {
+    <script>
+        var model = @Html.Raw(JsonSerializer.Serialize(Model));
+        var male = document.getElementById("male");
+        var female = document.getElementById("female");
+
+        if (model.Gender == 0)
+            male.checked = true;
+
+        else if (model.Gender == 1)
+            female.checked = true;
+    </script>
+
+
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+    <script>
+
+        var lat = @(Model.Adresa?.Latitude?.ToString(CultureInfo.InvariantCulture) ?? "null");
+        var lng = @(Model.Adresa?.Longitude?.ToString(CultureInfo.InvariantCulture) ?? "null");
+        var street = "@(Model.Adresa?.Ulice)";
+
+
+        const API_KEY = 'EK3W3mUTGp6OH6_thHhNg_34QYAc4_dLdHr_qABf4xA';
+
+
+        if (lat !== null && lng !== null && !isNaN(lat) && !isNaN(lng)) {
+
+            const map = L.map('map').setView([lat, lng], 15);
+
+            L.marker([lat, lng])
+                .addTo(map)
+                .bindPopup(street)
+                ;
+
+            const tileLayers = {
+                'Zakladní': L.tileLayer(`https://api.mapy.com/v1/maptiles/basic/256/{z}/{x}/{y}?apikey=${API_KEY}`, {
+                    minZoom: 0,
+                    maxZoom: 19,
+                    attribution: '<a href="https://api.mapy.com/copyright" target="_blank">&copy; Seznam.cz a.s. a další</a>',
+                }),
+                'Letecká': L.tileLayer(`https://api.mapy.com/v1/maptiles/aerial/256/{z}/{x}/{y}?apikey=${API_KEY}`, {
+                    minZoom: 0,
+                    maxZoom: 19,
+                    attribution: '<a href="https://api.mapy.com/copyright" target="_blank">&copy; Seznam.cz a.s. a další</a>',
+                }),
+
+                'Turistická': L.tileLayer(`https://api.mapy.com/v1/maptiles/outdoor/256/{z}/{x}/{y}?apikey=${API_KEY}`, {
+                    minZoom: 0,
+                    maxZoom: 19,
+                    attribution: '<a href="https://api.mapy.com/copyright" target="_blank">&copy; Seznam.cz a.s. a další</a>',
+                }),
+                'Zimni': L.tileLayer(`https://api.mapy.com/v1/maptiles/winter/256/{z}/{x}/{y}?apikey=${API_KEY}`, {
+                    minZoom: 0,
+                    maxZoom: 19,
+                    attribution: '<a href="https://api.mapy.com/copyright" target="_blank">&copy; Seznam.cz a.s. a další</a>',
+                }),
+
+            };
+
+            tileLayers['Zakladní'].addTo(map);
+
+            L.control.layers(tileLayers).addTo(map);
+        }
+    </script>
+}
+
+
+<style>
+    .custom-outline {
+        position: relative;
+        width: 100%;
+    }
+
+        .custom-outline input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            height: 45px;
+            outline: none;
+            box-shadow: none;
+            background: white;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+            .custom-outline input.input-validation-error {
+                border-color: red;
+            }
+
+        .custom-outline label {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #aaa;
+            transition: 0.2s all;
+            pointer-events: none;
+            background: white;
+            padding: 0 4px;
+            z-index: 1;
+        }
+
+        .custom-outline input:focus + label,
+        .custom-outline input.has-value + label,
+        .custom-select-wrapper .custom-display.has-value + label,
+        .custom-select-wrapper .custom-display.focused + label {
+            top: 0px;
+            left: 8px;
+            font-size: 11px;
+            color: #3f51b5;
+        }
+
+        .custom-outline input.focused {
+            border-color: #3f51b5;
+            box-shadow: 0 0 0 1px #3f51b5;
+        }
+
+    .custom-select-wrapper {
+        position: relative;
+        user-select: none;
+    }
+
+        .custom-select-wrapper .custom-display {
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            height: 45px;
+            background: white;
+            cursor: pointer;
+            position: relative;
+        }
+
+            .custom-select-wrapper .custom-display.focused {
+                border-color: #3f51b5;
+                box-shadow: 0 0 0 1px #3f51b5;
+            }
+
+            .custom-select-wrapper .custom-display::after {
+                content: '';
+                position: absolute;
+                right: 12px;
+                top: 50%;
+                transform: translateY(-50%);
+                width: 0;
+                height: 0;
+                border-left: 6px solid transparent;
+                border-right: 6px solid transparent;
+                border-top: 6px solid #666;
+                opacity: 1;
+                transition: none;
+            }
+
+            .custom-select-wrapper .custom-display.active::after {
+                border-top: none;
+                border-bottom: 6px solid #666;
+            }
+
+            .custom-select-wrapper .custom-display.blink::after {
+                opacity: 0;
+            }
+
+        .custom-select-wrapper .custom-options {
+            position: absolute;
+            width: 100%;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            background: white;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+            display: none;
+            z-index: 10;
+            max-height: calc(100vh - 200px);
+            overflow-y: auto;
+            top: 100%;
+            margin-top: 4px;
+        }
+
+            .custom-select-wrapper .custom-options.show {
+                display: block;
+            }
+
+            .custom-select-wrapper .custom-options li {
+                padding: 10px;
+                cursor: pointer;
+            }
+
+                .custom-select-wrapper .custom-options li.selected {
+                    background-color: #aecfe4;
+                    color: #000;
+                }
+
+                .custom-select-wrapper .custom-options li:not(.selected):hover {
+                    background-color: #f8f9fa;
+                    color: #000;
+                }
+
+        .custom-select-wrapper.input-validation-error .custom-display {
+            border-color: red;
+            box-shadow: none;
+        }
+
+        /* Styl pro nápis Měsíc */
+        .custom-select-wrapper .select-label {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #aaa;
+            transition: 0.2s all;
+            pointer-events: none;
+            background: white;
+            padding: 0 4px;
+            z-index: 1;
+        }
+
+        /* Když má hodnota nebo je ve focusu */
+        .custom-select-wrapper .custom-display.has-value + .select-label,
+        .custom-select-wrapper .custom-display.focused + .select-label {
+            top: 0px;
+            left: 8px;
+            font-size: 11px;
+            color: #3f51b5;
+        }
+
+</style>

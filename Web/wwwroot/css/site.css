@@ -1,0 +1,331 @@
+html {
+    font-size: 14px;
+}
+
+@media (min-width: 768px) {
+    html {
+        font-size: 16px;
+    }
+}
+
+html {
+    position: relative;
+    min-height: 100%;
+}
+
+body {
+    margin-bottom: 60px;
+    font-family: 'Roboto', sans-serif;
+    font-size: 14px;
+}
+
+
+.input-validation-error {
+    border-color: red;
+}
+
+
+
+.myTable td,
+.myTable th {
+    padding: .4rem .4rem;
+}
+
+.dataTables_paginate .previous,
+.dataTables_paginate .next {
+    display: none !important;
+}
+
+
+table.dataTable thead .sorting:before,
+table.dataTable thead .sorting:after,
+table.dataTable thead .sorting_asc:after,
+table.dataTable thead .sorting_desc:after {
+    margin-left: 4px;
+    font-size: 0.6rem !important;
+    opacity: 0.5;
+}
+
+.dataTables_length label {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+.dataTables_length select.form-select {
+    width: 80px;
+    min-width: 10px;
+}
+
+
+.dataTables_wrapper .dataTables_paginate .paginate_button:hover {
+    background: #5c636a;
+}
+
+
+
+/*td button {
+    display: inline-block;*/ /* aby tlaèítko zabíralo jen svoji velikost */
+/*margin: 0;*/ /* žádný vnìjší prostor */
+/*}*/
+
+td:last-child, td:nth-last-child(2) {
+    width: 1px;
+}
+
+.my-container {
+    max-width: 1400px;
+    margin: 0 auto; /* zarovnání na støed */
+    padding: 0 15px; /* volitelný vnitøní odsazení */
+    width: 100%;
+}
+
+.card-header {
+    font-size: 20px;
+    letter-spacing: .0125em;
+}
+
+
+.detail-row {
+    display: flex;
+    width: 100%;
+}
+
+.label {
+    width: 50%;
+}
+
+.value {
+    width: 50%;
+    background-color: #f8f9fa;
+    padding: 4px 10px;
+    border: 1px solid #dee2e6;
+    border-radius: 6px;
+}
+
+.readonly-box {
+    background-color: #eef2f7;
+    border: 1px solid #dee2e6;
+    padding: 4px 10px;
+    border-radius: 6px;
+    min-width: 120px;
+    text-align: left;
+}
+
+
+#map {
+    height: 500px;
+    width: 100%;
+}
+
+
+
+
+
+.tbl-accordion-body {
+    display: none;
+}
+
+    .tbl-accordion-body td {
+        border-bottom: 0px;
+    }
+
+    .tbl-accordion-body tr:last-child {
+        border-bottom: 1px solid #ccc;
+    }
+
+
+
+
+table {
+    table-layout: auto;
+    /*line-height: 0.6;*/
+    /*width: 900px;*/
+    /*border-collapse: collapse;*/
+    /*    margin: 50px auto;*/
+}
+
+
+
+    table.table1 {
+        table-layout: fixed;
+        /*line-height: 0.6;*/
+        /*width: 900px;*/
+        /*border-collapse: collapse;*/
+        /*    margin: 50px auto;*/
+    }
+
+        table.table1 tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+
+        table.table1 tr:hover {
+            background-color: #ececec;
+        }
+
+
+th.dt-col {
+    display: flex;
+    align-items: center;
+}
+
+/* název sloupce */
+.dt-title {
+    flex: 1;
+    min-width: 0;
+}
+
+/* sorting ikona vedle textu */
+.dt-sort-icon {
+    margin-left: 6px;
+    font-size: 12px;
+    opacity: 0.6;
+}
+
+/* tlaèítko úplnì vpravo */
+.dt-filter-btn {
+    margin-left: auto;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0 4px;
+}
+
+/* úplnì odstranit DataTables šipky */
+table.dataTable thead .sorting:after,
+table.dataTable thead .sorting:before,
+table.dataTable thead .sorting_asc:after,
+table.dataTable thead .sorting_asc:before,
+table.dataTable thead .sorting_desc:after,
+table.dataTable thead .sorting_desc:before,
+table.dataTable thead .sorting_asc_disabled:after,
+table.dataTable thead .sorting_desc_disabled:after {
+    display: none !important;
+    content: "" !important;
+}
+
+
+#depTable thead th {
+    white-space: nowrap;
+    vertical-align: middle;
+}
+
+.dt-header {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    /*    gap: 6px;*/
+}
+
+.dt-title {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.dt-actions {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    /*    gap: 6px;*/
+    flex-shrink: 0;
+}
+
+.dt-title,
+.dt-sort-icon {
+    cursor: pointer;
+}
+
+.dt-actions i {
+    cursor: pointer;
+    /*    opacity: 0.3;*/
+    transition: 0.2s;
+    font-size: 12px;
+}
+
+    .dt-actions i.active {
+        opacity: 1;
+        font-weight: 600;
+        color: #0d6efd;
+    }
+
+/* defaultnì zobraz jen neutral */
+.dt-sort-up,
+.dt-sort-down {
+    display: none;
+}
+
+
+.dt-sort-icons {
+    display: flex;
+    flex-direction: column;
+    line-height: 8px;
+    cursor: pointer;
+    user-select: none;
+}
+
+    .dt-sort-icons i {
+        font-size: 10px;
+        color: #c5c5c5;
+        transition: 0.15s;
+    }
+
+    .dt-sort-icons.asc .sort-up {
+        color: #212529;
+        font-weight: bold;
+    }
+
+    .dt-sort-icons.desc .sort-down {
+        color: #212529;
+        font-weight: bold;
+    }
+
+    .dt-sort-icons:hover i {
+        color: #8c8c8c;
+    }
+
+
+.table-responsive {
+    position: relative;
+}
+
+.dt-filter-dropdown {
+    position: absolute;
+    display: none;
+    z-index: 9999;
+    background: white;
+    border: 1px solid #ddd;
+    padding: 6px;
+    border-radius: 6px;
+    width: 130px;
+}
+
+.dt-filter-btn {
+    opacity: 0.4;
+    transition: 0.2s;
+    cursor: pointer;
+}
+
+    .dt-filter-btn.active-filter {
+        opacity: 1;
+        color: #0d6efd;
+        transform: scale(1.1);
+    }
+
+
+
+.dt-option {
+    padding: 6px 8px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+}
+
+    .dt-option:hover {
+        background: #f1f1f1;
+    }
+
+.dt-check {
+    font-weight: bold;
+}

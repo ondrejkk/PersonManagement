@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+This file is used by the publish/package process of your Web project. You can customize the behavior of this process
+by editing this MSBuild file. In order to learn more about this please visit https://go.microsoft.com/fwlink/?LinkID=208121. 
+-->
+<Project>
+  <PropertyGroup>
+    <TimeStampOfAssociatedLegacyPublishXmlFile />
+    <History>True|2026-03-04T21:51:58.3842928Z||;True|2026-03-04T22:22:00.0670756+01:00||;True|2026-03-04T22:19:49.3085660+01:00||;True|2026-02-16T17:32:31.4466723+01:00||;True|2026-02-16T17:27:14.9321918+01:00||;True|2026-02-16T15:54:57.1893403+01:00||;True|2026-02-16T15:53:36.7356991+01:00||;True|2026-02-16T15:51:36.0571748+01:00||;True|2026-02-16T15:47:24.3436080+01:00||;True|2026-02-16T15:43:55.9865594+01:00||;True|2026-02-16T15:36:43.6080697+01:00||;True|2026-02-16T15:32:33.8522938+01:00||;True|2026-02-16T15:17:04.8169036+01:00||;True|2026-02-16T15:13:39.9742080+01:00||;True|2026-02-16T15:08:27.6990071+01:00||;True|2026-02-16T15:03:58.0318123+01:00||;True|2026-02-16T14:47:32.8235766+01:00||;True|2026-02-16T14:47:09.8912441+01:00||;True|2026-02-16T14:42:56.9404489+01:00||;False|2026-02-16T14:39:05.4889424+01:00||;True|2026-02-16T14:38:38.5316709+01:00||;False|2026-02-16T14:35:12.1686209+01:00||;True|2026-02-16T14:32:09.1994834+01:00||;True|2026-02-16T14:21:45.9867853+01:00||;True|2026-02-16T14:14:29.4361365+01:00||;True|2026-02-13T15:31:43.6496791+01:00||;</History>
+    <LastFailureDetails />
+  </PropertyGroup>
+</Project>

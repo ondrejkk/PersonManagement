@@ -1,0 +1,438 @@
+﻿@model PersonModel
+
+@{
+    var months = new Dictionary<int, string> {
+        {1, "Leden"}, {2, "Únor"}, {3, "Březen"}, {4, "Duben"},
+        {5, "Květen"}, {6, "Červen"}, {7, "Červenec"}, {8, "Srpen"},
+        {9, "Září"}, {10, "Říjen"}, {11, "Listopad"}, {12, "Prosinec"}
+    };
+    int currentYear = DateTime.Now.Year;
+
+    var dayError = ViewData.ModelState["Den"]?.Errors.Any() == true ? "input-validation-error" : "";
+    var monthError = ViewData.ModelState["Mesic"]?.Errors.Any() == true ? "input-validation-error" : "";
+    var yearError = ViewData.ModelState["Rok"]?.Errors.Any() == true ? "input-validation-error" : "";
+}
+
+
+<form asp-action="EditPerson" asp-antiforgery="true" id="personForm"
+      method="post" enctype="multipart/form-data"
+      class="ajax-modal-form">
+
+    <div class="modal-header">
+        <h1 class="modal-title fs-5" id="exampleModalLabel"></h1>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+    </div>
+    <div class="modal-body">
+        <input type="hidden" asp-for="Id" />
+        <div class="row">
+            <div class="col-md-6">
+                <div class="form-group">
+                    <div>
+                        <label asp-for="Jmeno" class="form-label"></label>
+                        <input asp-for="Jmeno" class="form-control" />
+                        <span asp-validation-for="Jmeno" class="text-danger"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="form-group">
+                    <div>
+                        <label asp-for="Prijmeni" class="form-label"></label>
+                        <input asp-for="Prijmeni" class="form-control" />
+                        <span asp-validation-for="Prijmeni" class="text-danger"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mt-2">
+            <div class="col-md-6">
+                <div class="form-group">
+                    <div class="form-label">
+                        @Html.DisplayNameFor(m => m.DatumNarozeni)
+                    </div>
+
+                    <div class="row">
+                        <!-- řádek pro den/měsíc/rok -->
+                        <!-- Den -->
+                        <div class="col-3">
+                            <div class="custom-outline">
+                                <input type="text" asp-for="Den" class="form-control" />
+                                <label asp-for="Den">Den</label>
+                            </div>
+                        </div>
+                        <!-- Měsíc -->
+                        <div class="col-6">
+                            <div class="custom-outline custom-select-wrapper @monthError">
+                                <div class="custom-display"></div>
+                                <label for="monthValue">Měsíc</label>
+                                <ul class="custom-options">
+                                    @foreach (var m in months)
+                                    {
+                                        <li data-value="@m.Key">@m.Value</li>
+                                    }
+                                </ul>
+                                <input type="hidden" asp-for="Mesic" id="monthValue" />
+                            </div>
+                        </div>
+
+                        <!-- Rok -->
+                        <div class="col-3">
+                            <div class="custom-outline">
+                                <input type="text" asp-for="Rok" class="form-control" />
+                                <label asp-for="Rok">Rok</label>
+                            </div>
+                        </div>
+                        <div>
+                            <span asp-validation-for="DatumNarozeni" class="text-danger"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label asp-for="CisloOP" class="form-label"></label>
+                    <input asp-for="CisloOP" class="form-control" />
+                    <span asp-validation-for="CisloOP" class="text-danger"></span>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mt-2">
+            <div class="col-md-12">
+
+                <div class="form-group autocomplete-wrapper">
+                    <label asp-for="Adresa.Adresa" class="form-label"></label>
+
+                    <input asp-for="Adresa.Adresa"
+                           class="form-control"
+                           id="addressInput"
+                           autocomplete="off" />
+
+                    <input type="hidden" asp-for="Adresa.Ulice" id="hiddenStreet" />
+                    <input type="hidden" asp-for="Adresa.Mesto" id="hiddenCity" />
+                    <input type="hidden" asp-for="Adresa.PSC" id="hiddenPostalCode" />
+                    <input type="hidden" asp-for="Adresa.Zeme" id="hiddenCountry" />
+                    <input type="hidden" asp-for="Adresa.Latitude" id="hiddenLatitude" />
+                    <input type="hidden" asp-for="Adresa.Longitude" id="hiddenLongitude" />
+                    <input type="hidden" asp-for="Adresa.Nazev" id="hiddenName" />
+
+                    <ul id="suggestions" class="suggestions"></ul>
+
+                    <span asp-validation-for="Adresa.Adresa" class="text-danger"></span>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="row mt-2">
+
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label asp-for="Vek" class="form-label"></label>
+                    <input asp-for="Vek" class="form-control" readonly />
+                    <span asp-validation-for="Vek" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="form-group" id="myDIV">
+                    <div class="form-label">
+                        @Html.DisplayNameFor(m => m.Pohlavi)
+                    </div>
+                    <div>
+                        <input type="radio" class="btn-check"
+                               asp-for="Pohlavi"
+                               id="male"
+                               name="Pohlavi"
+                               value="male">
+                        <label class="btn btn-outline-secondary me-2" for="male">Muž</label>
+
+                        <input type="radio" class="btn-check"
+                               asp-for="Pohlavi"
+                               id="female"
+                               name="Pohlavi"
+                               value="female">
+                        <label class="btn btn-outline-secondary" for="female">Žena</label>
+                    </div>
+                    <span asp-validation-for="Pohlavi" class="text-danger"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+    <div class="modal-footer justify-content-between">
+
+        <button type="button"
+                class="btn btn-danger"
+                data-bs-toggle="modal"
+                data-bs-target="#confirmDeleteModal">
+            <i class="bi bi-trash"></i> Odstranit osobu
+        </button>
+
+        <div>
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                Zavřít
+            </button>
+
+            <button type="submit" class="btn btn-primary">
+                Uložit změny
+            </button>
+        </div>
+
+    </div>
+
+</form>
+
+
+<div class="modal fade" id="confirmDeleteModal" tabindex="-1"
+     aria-labelledby="confirmDeleteModalLabel" aria-hidden="true">
+
+    <div class="modal-dialog modal-sm delete-modal-dialog">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 class="modal-title" id="confirmDeleteModalLabel">
+                    Potvrzení odstranění
+                </h5>
+
+                <button type="button" class="btn-close"
+                        data-bs-dismiss="modal"></button>
+            </div>
+
+            <div class="modal-body text-center">
+
+                <p class="mt-3 mb-1">
+                    Opravdu chcete odstranit osobu
+                </p>
+
+                <strong>@Model.Jmeno @Model.Prijmeni</strong>?
+
+                <div id="deleteError" class="text-danger mt-2"></div>
+
+            </div>
+
+            <div class="modal-footer justify-content-center">
+
+                <button type="button"
+                        class="btn btn-secondary"
+                        data-bs-dismiss="modal">
+                    Ne
+                </button>
+
+                <button type="button"
+                        class="btn btn-danger"
+                        id="confirmDeleteButton">
+                    Ano, odstranit
+                </button>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+
+<style>
+    #editModal .modal-dialog {
+        /* margin: 0 auto; */
+        top: 15vh;
+    }
+
+    .custom-outline {
+        position: relative;
+        width: 100%;
+    }
+
+        .custom-outline input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            height: 45px;
+            outline: none;
+            box-shadow: none;
+            background: white;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+            .custom-outline input.input-validation-error {
+                border-color: red;
+            }
+
+        .custom-outline label {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #aaa;
+            transition: 0.2s all;
+            pointer-events: none;
+            background: white;
+            padding: 0 4px;
+            z-index: 1;
+        }
+
+        .custom-outline input:focus + label,
+        .custom-outline input.has-value + label,
+        .custom-select-wrapper .custom-display.has-value + label,
+        .custom-select-wrapper .custom-display.focused + label {
+            top: 0px;
+            left: 8px;
+            font-size: 11px;
+            color: #3f51b5;
+        }
+
+        .custom-outline input.focused {
+            border-color: #3f51b5;
+            box-shadow: 0 0 0 1px #3f51b5;
+        }
+
+    .custom-select-wrapper {
+        position: relative;
+        user-select: none;
+    }
+
+        .custom-select-wrapper label {
+            position: absolute;
+            left: 12px;
+            top: 0;
+            font-size: 11px;
+            color: #3f51b5;
+            background: white;
+            padding: 0 4px;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        .custom-select-wrapper .custom-display {
+            padding: 12px;
+            /*             padding: 20px 12px 4px 12px; /* prostor pod label */
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            height: 45px;
+            background: white;
+            cursor: pointer;
+            position: relative;
+            z-index: 1;
+        }
+
+            .custom-select-wrapper .custom-display.focused {
+                border-color: #3f51b5;
+                box-shadow: 0 0 0 1px #3f51b5;
+            }
+
+            .custom-select-wrapper .custom-display::after {
+                content: '';
+                position: absolute;
+                right: 12px;
+                top: 50%;
+                transform: translateY(-50%);
+                width: 0;
+                height: 0;
+                border-left: 6px solid transparent;
+                border-right: 6px solid transparent;
+                border-top: 6px solid #666;
+                opacity: 1;
+                transition: none;
+            }
+
+            .custom-select-wrapper .custom-display.active::after {
+                border-top: none;
+                border-bottom: 6px solid #666;
+            }
+
+            .custom-select-wrapper .custom-display.blink::after {
+                opacity: 0;
+            }
+
+        .custom-select-wrapper .custom-options {
+            position: absolute;
+            width: 100%;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            background: white;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+            display: none;
+            z-index: 2000; /* <--- přidat, klíčové! */
+            /* z-index: 10; */
+            max-height: calc(100vh - 200px);
+            overflow-y: auto;
+            top: 100%;
+            margin-top: 4px;
+        }
+
+            .custom-select-wrapper .custom-options.show {
+                display: block;
+            }
+
+            .custom-select-wrapper .custom-options li {
+                padding: 10px;
+                cursor: pointer;
+            }
+
+                .custom-select-wrapper .custom-options li.selected {
+                    background-color: #aecfe4;
+                    color: #000;
+                }
+
+                .custom-select-wrapper .custom-options li:not(.selected):hover {
+                    background-color: #f8f9fa;
+                    color: #000;
+                }
+
+        .custom-select-wrapper.input-validation-error .custom-display {
+            border-color: red;
+            box-shadow: none;
+        }
+
+
+    .autocomplete-wrapper {
+        position: relative;
+    }
+
+    .suggestions {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: white;
+        border: 1px solid #ced4da; /* bootstrap border */
+        border-top: none;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        z-index: 1050; /* nad bootstrapem */
+        max-height: 250px;
+        overflow-y: auto;
+        border-radius: 0 0 0.375rem 0.375rem;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+        .suggestions li {
+            padding: 10px;
+            cursor: pointer;
+        }
+
+            .suggestions li:hover {
+                background: #f8f9fa;
+            }
+
+            .suggestions li.active {
+                background: #e9ecef;
+            }
+
+        .suggestions:empty {
+            display: none;
+        }
+
+</style>
